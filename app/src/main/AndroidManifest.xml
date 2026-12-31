@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application
+        android:allowBackup="false"
+        android:label="Weatherboard"
+        android:icon="@drawable/ic_forecast_icon"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false">
+        <receiver
+            android:name=".WeatherWidgetProvider"
+            android:exported="true"
+            android:icon="@drawable/ic_forecast_icon"
+            android:label="Weatherboard · Standard">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weather_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".WeatherWidgetCompactProvider"
+            android:exported="true"
+            android:icon="@drawable/ic_forecast_icon"
+            android:label="Weatherboard · Compact">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weather_widget_compact_info" />
+        </receiver>
+        <receiver
+            android:name=".WeatherWidgetForecastProvider"
+            android:exported="true"
+            android:icon="@drawable/ic_forecast_icon"
+            android:label="Weatherboard · Forecast">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weather_widget_forecast_info" />
+        </receiver>
+        <activity
+            android:name=".WeatherWidgetConfigureActivity"
+            android:exported="true"
+            android:label="Configure Weatherboard widget"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

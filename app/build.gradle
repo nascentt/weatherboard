@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def releaseVersionFile = rootProject.file('version.properties')
+def releaseVersion = new Properties()
+releaseVersionFile.withInputStream { releaseVersion.load(it) }
+
+android {
+    namespace 'org.nascentt.weatherclone'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'org.nascentt.weatherclone'
+        minSdk 28
+        targetSdk 35
+        versionCode releaseVersion.getProperty('versionCode').toInteger()
+        versionName releaseVersion.getProperty('versionName')
+    }
+
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+tasks.register('bumpPatchVersion') {
+    group = 'versioning'
+    description = 'Increment Weatherboard 1.0.x patch version and Android versionCode.'
+    doLast {
+        def props = new Properties()
+        releaseVersionFile.withInputStream { props.load(it) }
+        def currentVersion = props.getProperty('versionName')
+        def parts = currentVersion.tokenize('.')
+        if (parts.size() != 3 || !parts.every { it.isInteger() }) {
+            throw new GradleException("Expected a semantic major.minor.patch version, got ${currentVersion}")
+        }
+        def nextVersion = "${parts[0]}.${parts[1]}.${parts[2].toInteger() + 1}"
+        def nextCode = props.getProperty('versionCode').toInteger() + 1
+        props.setProperty('versionName', nextVersion)
+        props.setProperty('versionCode', nextCode.toString())
+        releaseVersionFile.withOutputStream { props.store(it, 'Weatherboard release version') }
+        println "Next patch release: ${nextVersion} (versionCode ${nextCode})"
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
