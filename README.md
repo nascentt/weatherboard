@@ -36,8 +36,6 @@ Run the local unit tests and build a debug APK:
 
 The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
-The current release is **1.0.0** (`versionCode` 30), recorded in `version.properties`. For the next patch release, run `./gradlew :app:bumpPatchVersion` as a separate command; it advances the version to **1.0.1** and increments `versionCode`. Repeat once for each later patch release. Ordinary debug/release builds do not change version numbers automatically.
-
 ## Weather data and attribution
 
 Forecast and alert providers are independent services with their own terms, coverage, quotas, and attribution requirements. The app does not bundle weather data.
